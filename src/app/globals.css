@@ -41,6 +41,17 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  /* 2026 recap */
+  --font-display: var(--font-gabarito);
+  --color-ink: #12192a;
+  --color-sun: #ffc62b;
+  --color-turf: #146b48;
+  --color-cobalt: #2747e0;
+  --color-gold: #e5a967;
+  --color-zento: #2c6264;
+  --color-jaipur: #f29c8b;
+  --color-linen: #f4ecdd;
+  --color-tomato: #e2452a;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -137,6 +148,25 @@
     scrollbar-width: none;
     &::-webkit-scrollbar {
       display: none;
+    }
+  }
+
+  .recap {
+    --radius: 0.55rem;
+    color-scheme: light;
+    overflow-x: clip;
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+
+  .recap :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:has(.recap) {
+      scroll-behavior: smooth;
     }
   }
 

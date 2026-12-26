@@ -1,7 +1,12 @@
 "use client";
 
 import { ModeToggle } from "@/components/mode-toggle";
-import { RiGamepadLine, RiHomeLine, RiStarFill } from "@remixicon/react";
+import {
+  RiArrowRightLine,
+  RiGamepadLine,
+  RiHomeLine,
+  RiStarFill,
+} from "@remixicon/react";
 import {
   AnimatePresence,
   motion,
@@ -9,6 +14,7 @@ import {
   useScroll,
   useSpring,
 } from "motion/react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 
@@ -321,6 +327,25 @@ export function HomeContent() {
               </span>{" "}
               digital experiences with code and a sprinkle of magic.
             </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.6,
+                delay: 1.8,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="mt-4"
+            >
+              <Link
+                href="/2026"
+                className="group inline-flex items-center gap-3 rounded-full bg-foreground px-8 py-4 font-bold text-background transition-transform hover:scale-105 active:scale-95"
+              >
+                2026 recap
+                <RiArrowRightLine className="size-5 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </motion.div>
           </div>
         </main>
 

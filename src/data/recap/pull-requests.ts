@@ -1,0 +1,72 @@
+export const areas = [
+  "Design system",
+  "Dashboards",
+  "Navigation",
+  "Policies",
+  "Reports",
+  "Fixes",
+] as const;
+
+export type Area = (typeof areas)[number];
+export type PullRequest = {
+  day: number;
+  area: Area;
+  state: "merged" | "open" | "closed";
+};
+
+/** Every pull request opened on the Asenion app in December 2026, by day. */
+export const pullRequests: PullRequest[] = [
+  { day: 1, area: "Fixes", state: "closed" },
+  { day: 3, area: "Design system", state: "merged" },
+  { day: 3, area: "Design system", state: "merged" },
+  { day: 3, area: "Design system", state: "merged" },
+  { day: 3, area: "Design system", state: "merged" },
+  { day: 3, area: "Design system", state: "closed" },
+  { day: 3, area: "Dashboards", state: "closed" },
+  { day: 3, area: "Navigation", state: "merged" },
+  { day: 6, area: "Dashboards", state: "merged" },
+  { day: 6, area: "Dashboards", state: "merged" },
+  { day: 7, area: "Dashboards", state: "closed" },
+  { day: 7, area: "Navigation", state: "closed" },
+  { day: 8, area: "Design system", state: "closed" },
+  { day: 10, area: "Dashboards", state: "merged" },
+  { day: 10, area: "Dashboards", state: "merged" },
+  { day: 10, area: "Dashboards", state: "merged" },
+  { day: 10, area: "Dashboards", state: "merged" },
+  { day: 10, area: "Dashboards", state: "closed" },
+  { day: 10, area: "Navigation", state: "merged" },
+  { day: 10, area: "Navigation", state: "merged" },
+  { day: 10, area: "Navigation", state: "merged" },
+  { day: 10, area: "Navigation", state: "merged" },
+  { day: 10, area: "Navigation", state: "merged" },
+  { day: 10, area: "Navigation", state: "merged" },
+  { day: 10, area: "Fixes", state: "closed" },
+  { day: 14, area: "Policies", state: "merged" },
+  { day: 14, area: "Policies", state: "merged" },
+  { day: 14, area: "Policies", state: "merged" },
+  { day: 14, area: "Policies", state: "merged" },
+  { day: 14, area: "Policies", state: "merged" },
+  { day: 15, area: "Fixes", state: "merged" },
+  { day: 16, area: "Policies", state: "merged" },
+  { day: 16, area: "Reports", state: "merged" },
+  { day: 16, area: "Fixes", state: "merged" },
+  { day: 17, area: "Reports", state: "merged" },
+  { day: 18, area: "Policies", state: "merged" },
+  { day: 18, area: "Policies", state: "merged" },
+  { day: 18, area: "Reports", state: "merged" },
+  { day: 21, area: "Dashboards", state: "merged" },
+  { day: 21, area: "Dashboards", state: "merged" },
+  { day: 21, area: "Navigation", state: "merged" },
+  { day: 21, area: "Reports", state: "merged" },
+  { day: 21, area: "Reports", state: "merged" },
+  { day: 21, area: "Fixes", state: "closed" },
+  { day: 22, area: "Design system", state: "merged" },
+  { day: 22, area: "Dashboards", state: "merged" },
+  { day: 23, area: "Policies", state: "merged" },
+  { day: 23, area: "Policies", state: "open" },
+  { day: 23, area: "Fixes", state: "open" },
+  { day: 24, area: "Policies", state: "open" },
+  { day: 24, area: "Policies", state: "open" },
+  { day: 24, area: "Policies", state: "open" },
+  { day: 24, area: "Reports", state: "open" },
+];
