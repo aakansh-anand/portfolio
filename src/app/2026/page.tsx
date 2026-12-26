@@ -128,7 +128,7 @@ export default function Page() {
           <div className="flex flex-wrap gap-x-8">
             <a href={githubUrl} className="flex min-h-11 items-center font-medium underline underline-offset-4">GitHub</a>
             <a href="#sportsotg" className="flex min-h-11 items-center font-medium underline underline-offset-4">Back to January</a>
-            <Link href="/home" className="flex min-h-11 items-center font-medium underline underline-offset-4">Back to portfolio</Link>
+            <Link href="/home" className="flex min-h-11 items-center font-medium underline underline-offset-4">aakansh-anand.vercel.app</Link>
           </div>
         </div>
       </footer>

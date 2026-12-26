@@ -10,6 +10,7 @@ const instrumentSans = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://aakansh-anand.vercel.app"),
   title: "Aakansh Anand - Software Developer",
   description:
     "I'm a software developer with 2+ years of experience in building high-performance Web and Mobile applications. Crafting clean code and stunning interfaces.",
