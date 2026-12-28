@@ -1,7 +1,7 @@
 "use client";
 
 import { RiMoonLine, RiSunLine } from "@remixicon/react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { useTheme } from "next-themes";
 import * as React from "react";
 import { flushSync } from "react-dom";
