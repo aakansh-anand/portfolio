@@ -295,9 +295,14 @@ body:has(.md-view),
   border-bottom: 1px solid #2a3347;
 }
 
-.md-tab[aria-pressed="true"] {
+.md-download {
   background: #232c40;
   color: #fff;
+  transition: background-color 0.15s;
+}
+
+.md-download:hover {
+  background: #34405b;
 }
 
 .md-body {

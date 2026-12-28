@@ -10,7 +10,7 @@ export function MarkdownPreview({ rendered, source, children }: {
   source: string;
   children: ReactNode;
 }) {
-  const [view, setView] = useState<"page" | "preview" | "code">("page");
+  const [view, setView] = useState<"page" | "preview">("page");
   const [returning, setReturning] = useState(false);
 
   function show(next: typeof view) {
@@ -25,21 +25,9 @@ export function MarkdownPreview({ rendered, source, children }: {
   return (
     <div className="md-view min-h-svh">
       <div className="md-bar sticky top-0 z-10">
-        <div className="mx-auto flex max-w-[860px] flex-wrap items-center gap-x-4 gap-y-1 px-5 py-2 sm:px-8">
-          <p className="mr-auto hidden font-mono text-sm sm:block">2026.md</p>
-          <div role="group" aria-label="Show the file as" className="flex">
-            {(["preview", "code"] as const).map((name) => (
-              <button
-                key={name}
-                type="button"
-                aria-pressed={view === name}
-                onClick={() => show(name)}
-                className="md-tab min-h-11 cursor-pointer rounded-lg px-4 font-medium capitalize"
-              >
-                {name}
-              </button>
-            ))}
-          </div>
+        <div className="mx-auto flex max-w-[860px] items-center gap-3 px-5 py-2 sm:px-8">
+          <p className="mr-auto font-mono text-sm">2026.md</p>
+          <DownloadButton source={source} />
           <BackButton
             onClick={() => {
               setReturning(true);
@@ -49,11 +37,35 @@ export function MarkdownPreview({ rendered, source, children }: {
         </div>
       </div>
       <main className="mx-auto max-w-[860px] px-5 pt-8 pb-24 sm:px-8 sm:pt-12">
-        {view === "preview"
-          ? <article className="md-body">{rendered}</article>
-          : <pre className="font-mono text-sm leading-relaxed break-words whitespace-pre-wrap">{source}</pre>}
+        <article className="md-body">{rendered}</article>
       </main>
     </div>
+  );
+}
+
+const FILE = "aakansh-anand-2026.md";
+
+function DownloadButton({ source }: { source: string }) {
+  function download() {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([source], { type: "text/markdown" }));
+    link.download = FILE;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+
+  return (
+    <button
+      type="button"
+      aria-label="Download as Markdown"
+      title="Download as Markdown"
+      onClick={download}
+      className="md-download grid size-11 shrink-0 cursor-pointer place-items-center rounded-full"
+    >
+      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+      </svg>
+    </button>
   );
 }
 
@@ -65,7 +77,7 @@ function BackButton({ onClick }: { onClick: () => void }) {
       ref={ref}
       type="button"
       onClick={onClick}
-      className="ml-auto min-h-11 cursor-pointer rounded-full bg-sun px-5 font-semibold text-ink sm:ml-0"
+      className="min-h-11 cursor-pointer rounded-full bg-sun px-5 font-semibold text-ink"
     >
       Back to the page
     </button>
