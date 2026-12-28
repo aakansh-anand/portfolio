@@ -1,12 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
-import {
-  RiArrowRightLine,
-  RiCommandFill,
-  RiLockUnlockLine,
-} from "@remixicon/react";
+import { RiArrowRightLine, RiLockUnlockLine } from "@remixicon/react";
 import * as React from "react";
 import { ModeToggle } from "@/components/mode-toggle";
 
@@ -22,7 +18,6 @@ export function GatewayContent() {
   const [particles, setParticles] = React.useState<
     { x: string; y: string; duration: number }[]
   >([]);
-  const [mousePos, setMousePos] = React.useState({ x: -1000, y: -1000 });
   const [isWarping, setIsWarping] = React.useState(false);
 
   React.useEffect(() => {
@@ -33,10 +28,6 @@ export function GatewayContent() {
     }));
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setParticles(p);
-
-    const move = (e: MouseEvent) => setMousePos({ x: e.clientX, y: e.clientY });
-    window.addEventListener("mousemove", move);
-    return () => window.removeEventListener("mousemove", move);
   }, []);
 
   const handleWarp = (e: React.MouseEvent) => {
@@ -56,14 +47,8 @@ export function GatewayContent() {
         <ModeToggle />
       </div>
 
-      <div
-        className="pointer-events-none fixed inset-0 z-30 opacity-25"
-        style={{
-          background: `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, var(--color-primary), transparent 40%)`,
-        }}
-      />
-
-      <div className="absolute inset-0 ambient-glow pointer-events-none opacity-50 dark:opacity-100" />
+      <div className="absolute inset-0 gateway-field pointer-events-none" />
+      <div className="absolute inset-0 gateway-grain pointer-events-none opacity-[0.035] mix-blend-overlay dark:opacity-[0.06]" />
 
       {/* Floating Particles */}
       <div className="absolute inset-0 pointer-events-none">
@@ -200,15 +185,6 @@ export function GatewayContent() {
         className="relative z-10 flex flex-col items-center gap-12 px-4"
       >
         <div className="flex flex-col items-center gap-4">
-          <motion.div
-            initial={{ scale: 0.7, opacity: 0, filter: "blur(8px)" }}
-            animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
-            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="size-16 rounded-2xl border border-border bg-card flex items-center justify-center mb-4 shadow-sm"
-          >
-            <RiCommandFill className="size-8 text-muted-foreground" />
-          </motion.div>
-
           <motion.h1
             initial={{ y: 24, opacity: 0, filter: "blur(6px)" }}
             animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
@@ -224,7 +200,7 @@ export function GatewayContent() {
             transition={{ delay: 0.9, duration: 1.0 }}
             className="text-muted-foreground text-sm tracking-widest uppercase font-medium"
           >
-            Digital Experience Engineer
+            Design focused Developer
           </motion.p>
         </div>
 
