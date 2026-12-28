@@ -69,12 +69,12 @@ export default function Page() {
         <section aria-labelledby="year-title" className="bg-white">
           <div className={`${wrap} py-16 md:py-24`}>
             <h2 id="year-title" className={heading}>
-              {totalCommits.toLocaleString("en-US")} commits, and October was the busiest month
+              {totalCommits.toLocaleString("en-US")} commits, with January and October the busiest months
             </h2>
             <p className="mt-5 mb-9 max-w-[64ch] text-lg leading-relaxed text-pretty">
               Each dot is one commit. MakeEasyBooking, and any other private work, isn&apos;t counted
               here. The same change was often committed to more than one branch, so SportsOTG&apos;s{" "}
-              {commitsOf("sportsotg")} dots stand for about 220 separate changes, and Pocketfolio&apos;s{" "}
+              {commitsOf("sportsotg")} dots stand for about 270 separate changes, and Pocketfolio&apos;s{" "}
               {commitsOf("pocketfolio")} for about 400.
             </p>
             <YearDots />
