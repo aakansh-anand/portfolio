@@ -236,3 +236,38 @@ export const learning = [
 ];
 
 export const githubUrl = "https://github.com/aakansh-anand";
+export const portfolioUrl = "https://aakansh-anand.vercel.app/";
+
+export const commitsOf = (id: StreamId) =>
+  streams.filter((s) => s.id === id).flatMap((s) => s.commits).reduce((sum, n) => sum + n, 0);
+
+// Words used by both the page and its Markdown version.
+export const title = "A year of building interfaces, one industry after another";
+export const intro =
+  "I began 2026 building a turf booking app and ended it redesigning an AI governance platform. In between came broker portals, six months on a crypto investing app, a Rajasthan trip planner and a finance tracker of my own.";
+export const lanesTitle = "Rarely one thing at a time";
+export const commitsTitle = `${totalCommits.toLocaleString("en-US")} commits, with January and October the busiest months`;
+export const commitsNote = `MakeEasyBooking, and any other private work, isn't counted here. The same change was often committed to more than one branch, so SportsOTG's ${commitsOf("sportsotg")} commits stand for about 270 separate changes, and Pocketfolio's ${commitsOf("pocketfolio")} for about 400.`;
+export const experimentsTitle = "Smaller things I made along the way";
+export const learningTitle = "I spent the middle of the year learning the back end, then used it";
+
+export const experiments = [
+  {
+    name: "Moving eyes",
+    when: "April",
+    text: "A looping SVG with Motion. The digits at the top of the recap grew out of it.",
+    href: "https://github.com/aakansh-anand/aakansh-web-playground",
+  },
+  {
+    name: "Portfolio gateway",
+    when: "April",
+    text: "A portfolio you enter through a portal, with warp rings, light streaks and a way back out.",
+    href: "https://github.com/aakansh-anand/portfolio",
+  },
+  {
+    name: "Arcade portfolio",
+    when: "October",
+    text: "A designer's portfolio built as a game, with a pixel duck to steer through each chapter.",
+    href: "https://github.com/Shane2316/Sharad-Portfolio",
+  },
+];

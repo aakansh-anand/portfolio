@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
+import { experiments } from "@/data/recap/year";
 
 const INK = "#12192a";
 const loop = { repeat: Infinity, ease: "easeInOut" as const };
@@ -68,34 +69,12 @@ function ArcadePoster() {
   );
 }
 
-const items: { name: string; when: string; text: string; href?: string; poster: ReactNode }[] = [
-  {
-    name: "Moving eyes",
-    when: "April",
-    text: "A looping SVG with Motion. The digits at the top of this page grew out of it.",
-    href: "https://github.com/aakansh-anand/aakansh-web-playground",
-    poster: <EyesPoster />,
-  },
-  {
-    name: "Portfolio gateway",
-    when: "April",
-    text: "A portfolio you enter through a portal, with warp rings, light streaks and a way back out.",
-    href: "https://github.com/aakansh-anand/portfolio",
-    poster: <PortalPoster />,
-  },
-  {
-    name: "Arcade portfolio",
-    when: "October",
-    text: "A designer's portfolio built as a game, with a pixel duck to steer through each chapter.",
-    href: "https://github.com/Shane2316/Sharad-Portfolio",
-    poster: <ArcadePoster />,
-  },
-];
+const posters: ReactNode[] = [<EyesPoster key="eyes" />, <PortalPoster key="portal" />, <ArcadePoster key="arcade" />];
 
 export function Experiments() {
   return (
     <ul className="grid gap-x-6 gap-y-10 md:grid-cols-3">
-      {items.map((item) => (
+      {experiments.map((item, i) => (
         <li key={item.name}>
           <motion.a
             href={item.href}
@@ -109,7 +88,7 @@ export function Experiments() {
               variants={{ rest: { y: 0, rotate: 0 }, lift: { y: -8, rotate: -1.2 } }}
               transition={{ type: "spring", stiffness: 320, damping: 20 }}
             >
-              {item.poster}
+              {posters[i]}
             </motion.div>
             <h3 className="mt-4 font-display text-2xl font-bold underline-offset-4 group-hover:underline">
               {item.name}
