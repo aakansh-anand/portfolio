@@ -271,3 +271,58 @@ export const experiments = [
     href: "https://github.com/Shane2316/Sharad-Portfolio",
   },
 ];
+
+export const nextTitle = "Where to go next: 2027";
+export const nextIntro =
+  "AI now does most of the typing in our development work: scaffolding, screens, refactors and first drafts of tests. What stays with us is deciding what to build, knowing whether the result is right and answering for it once it ships. That is what I want to get better at, on my own and with the team.";
+
+export const nextPlans: { title: string; items: { what: string; detail: string }[] }[] = [
+  {
+    title: "Skills I want to learn",
+    items: [
+      { what: "Back end in depth", detail: "Take Kosh past CRUD: data modelling, transactions, caching, queues and background jobs." },
+      { what: "System design", detail: "Draw how the pieces fit, and what breaks first, before any code exists." },
+      { what: "Shipping and running it", detail: "Docker, CI/CD, logs, metrics and alerts, so I can own a feature after it goes live." },
+      { what: "Testing and security", detail: "Automated tests I trust, and the habit of checking auth, inputs and permissions." },
+      { what: "Building with AI", detail: "Agents, tool use, retrieval and evals, as things I build and not only things I use." },
+    ],
+  },
+  {
+    title: "What I want to give Farnodes",
+    items: [
+      { what: "A shared starting point", detail: "A starter with sign-in, forms, tables and theming, so a new project doesn't begin from zero." },
+      { what: "Written conventions", detail: "Carry the rules I wrote for one project into guides that people and AI tools both follow." },
+      { what: "An AI workflow", detail: "Shared instructions, reusable skills and review checklists that anyone on the team can pick up." },
+      { what: "Ownership from end to end", detail: "Take a feature from the question to the database to production, not just the screen." },
+    ],
+  },
+  {
+    title: "What I want to learn as part of a team",
+    items: [
+      { what: "Agreeing before building", detail: "A short written plan that others can argue with while changing it is still cheap." },
+      { what: "Reviewing each other", detail: "Small pull requests, and reviews that explain the why as well as the what." },
+      { what: "Estimating honestly", detail: "Say what is unknown, and raise a slipping date early." },
+      { what: "Handing work over", detail: "Notes good enough that nothing depends on one person being around." },
+    ],
+  },
+  {
+    title: "Staying relevant, me and the team",
+    items: [
+      { what: "Own the judgement", detail: "Read what AI writes, test it, and never ship what I can't explain." },
+      { what: "Keep the fundamentals", detail: "Debug and design without help often enough that I still can." },
+      { what: "Get closer to the problem", detail: "Learn the client's industry, because knowing what to ask for is the hard part." },
+      { what: "Multiply as a team", detail: "When one of us finds a better way of working with AI, everyone gets it that week." },
+      { what: "Spend the time saved well", detail: "On user experience, performance, accessibility and the details that get skipped." },
+    ],
+  },
+  {
+    title: "What I want to learn from my teammates",
+    items: [
+      { what: "From back-end developers", detail: "How they model data, handle failure and keep an API from breaking its callers." },
+      { what: "From designers", detail: "Why a layout works: hierarchy, spacing and restraint." },
+      { what: "From QA", detail: "How to break my own work before someone else does." },
+      { what: "From product and leads", detail: "How to choose what not to build, and explain that to a client." },
+      { what: "From whoever joined last", detail: "The questions the rest of us stopped asking." },
+    ],
+  },
+];

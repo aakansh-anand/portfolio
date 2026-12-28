@@ -1,7 +1,8 @@
 import { areas, pullRequests } from "./pull-requests";
 import {
   commitsNote, commitsOf, commitsTitle, experiments, experimentsTitle, githubUrl, intro, lanes,
-  lanesTitle, learning, learningTitle, months, portfolioUrl, projects, streams, title, type Project,
+  lanesTitle, learning, learningTitle, months, nextIntro, nextPlans, nextTitle, portfolioUrl, projects,
+  streams, title, type Project,
 } from "./year";
 
 const table = (head: string[], rows: (string | number)[][]) =>
@@ -62,4 +63,10 @@ export const recapMarkdown = [
   learningTitle + ".",
   list(learning.map((item) => `**${item.what}**, ${item.when}: ${item.detail}`)),
   "By October that turned into the API behind [Kosh](#kosh).",
+  `## ${nextTitle}`,
+  nextIntro,
+  ...nextPlans.flatMap((plan) => [
+    `### ${plan.title}`,
+    list(plan.items.map((item) => `**${item.what}**: ${item.detail}`)),
+  ]),
 ].join("\n\n");

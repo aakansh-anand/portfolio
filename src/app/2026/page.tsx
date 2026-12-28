@@ -18,7 +18,7 @@ import { YearLanes } from "@/components/recap/year-lanes";
 import { recapMarkdown } from "@/data/recap/markdown";
 import {
   commitsNote, commitsTitle, experimentsTitle, githubUrl, intro, lanesTitle, learning, learningTitle,
-  projects, title,
+  nextIntro, nextPlans, nextTitle, projects, title,
 } from "@/data/recap/year";
 
 const wrap = "mx-auto max-w-[1240px] px-5 sm:px-8";
@@ -117,6 +117,26 @@ export default function Page() {
                   <a href="#kosh" className="font-semibold underline underline-offset-4">Kosh</a>.
                 </p>
               </div>
+            </div>
+          </section>
+
+          <section id="next" aria-labelledby="next-title" className="bg-white">
+            <div className={`${wrap} py-16 md:py-24`}>
+              <h2 id="next-title" className={heading}>{nextTitle}</h2>
+              <p className="mt-5 mb-12 max-w-[64ch] text-lg leading-relaxed text-pretty">{nextIntro}</p>
+              {nextPlans.map((plan) => (
+                <div key={plan.title} className="grid gap-x-16 gap-y-4 border-t-2 border-ink py-8 lg:grid-cols-[1fr_2fr]">
+                  <h3 className="font-display text-2xl leading-tight font-bold text-balance sm:text-3xl">{plan.title}</h3>
+                  <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+                    {plan.items.map((item) => (
+                      <li key={item.what}>
+                        <p className="font-semibold">{item.what}</p>
+                        <p className="mt-1 text-pretty">{item.detail}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </section>
         </main>
