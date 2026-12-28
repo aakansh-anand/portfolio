@@ -8,6 +8,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
@@ -296,6 +297,11 @@ html.switching-theme *::after {
 ::view-transition-new(mode-toggle) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* Only the live button, so its spin has no still copy behind it */
+::view-transition-old(mode-toggle) {
+  display: none;
 }
 
 /* Preview as MD */

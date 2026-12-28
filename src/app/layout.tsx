@@ -1,12 +1,19 @@
 import { ThemeProvider } from "@/components/theme-provider";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal"],
+  variable: "--font-instrument-serif",
 });
 
 export const metadata: Metadata = {
@@ -30,6 +37,7 @@ export default function RootLayout({
         "antialiased",
         "font-sans",
         instrumentSans.variable,
+        instrumentSerif.variable,
       )}
     >
       <body className="min-h-full flex flex-col">
