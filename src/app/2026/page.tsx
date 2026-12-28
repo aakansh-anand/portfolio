@@ -13,12 +13,10 @@ import { Rebrand } from "@/components/recap/pictures/rebrand";
 import { Workbench } from "@/components/recap/pictures/workbench";
 import { YearDots } from "@/components/recap/year-dots";
 import { YearLanes } from "@/components/recap/year-lanes";
-import { githubUrl, learning, projects, streams, totalCommits } from "@/data/recap/year";
+import { githubUrl, learning, projects, streams, totalCommits, type StreamId } from "@/data/recap/year";
 
-const pocketfolioCommits = streams
-  .filter((s) => s.id === "pocketfolio")
-  .flatMap((s) => s.commits)
-  .reduce((sum, n) => sum + n, 0);
+const commitsOf = (id: StreamId) =>
+  streams.filter((s) => s.id === id).flatMap((s) => s.commits).reduce((sum, n) => sum + n, 0);
 
 const wrap = "mx-auto max-w-[1240px] px-5 sm:px-8";
 const heading = "font-display text-4xl leading-[1.04] font-bold text-balance sm:text-5xl";
@@ -48,7 +46,7 @@ export default function Page() {
           <div className="grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
             <h1 className={heading}>A year of building interfaces, one industry after another</h1>
             <p className="max-w-[58ch] text-lg leading-relaxed text-pretty">
-              I began 2026 testing a turf booking app and ended it redesigning an AI
+              I began 2026 building a turf booking app and ended it redesigning an AI
               governance platform. In between came broker portals, six months on a crypto investing
               app, a Rajasthan trip planner and a finance tracker of my own.
             </p>
@@ -61,7 +59,7 @@ export default function Page() {
           <div className={`${wrap} pt-16 md:pt-24`}>
             <h2 id="lanes-title" className={heading}>Rarely one thing at a time</h2>
             <p className="mt-5 mb-9 max-w-[64ch] text-lg leading-relaxed text-pretty">
-              Every project of the year, from the day I joined to my last commit. Press one to jump
+              Every project of the year, from my first day on it in 2026 to my last. Press one to jump
               to its story.
             </p>
             <YearLanes />
@@ -71,12 +69,13 @@ export default function Page() {
         <section aria-labelledby="year-title" className="bg-white">
           <div className={`${wrap} py-16 md:py-24`}>
             <h2 id="year-title" className={heading}>
-              {totalCommits} commits, and October was the busiest month
+              {totalCommits.toLocaleString("en-US")} commits, and October was the busiest month
             </h2>
             <p className="mt-5 mb-9 max-w-[64ch] text-lg leading-relaxed text-pretty">
-              Each dot is one commit on GitHub. SportsOTG and MakeEasyBooking, and any other private
-              work, aren&apos;t counted here. Some Pocketfolio changes were committed to more than one
-              release branch, so its {pocketfolioCommits} dots stand for about 400 separate changes.
+              Each dot is one commit. MakeEasyBooking, and any other private work, isn&apos;t counted
+              here. The same change was often committed to more than one branch, so SportsOTG&apos;s{" "}
+              {commitsOf("sportsotg")} dots stand for about 220 separate changes, and Pocketfolio&apos;s{" "}
+              {commitsOf("pocketfolio")} for about 400.
             </p>
             <YearDots />
           </div>

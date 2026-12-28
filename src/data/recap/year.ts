@@ -4,7 +4,7 @@ export const months = [
 ] as const;
 
 export type StreamId =
-  | "experiments" | "setupfx" | "pocketfolio" | "zentoera" | "kosh" | "asenion";
+  | "sportsotg" | "experiments" | "setupfx" | "pocketfolio" | "zentoera" | "kosh" | "asenion";
 
 /** Commits per month, January to December. */
 export const streams: {
@@ -14,6 +14,7 @@ export const streams: {
   commits: number[];
 }[] = [
   { id: "pocketfolio", name: "Pocketfolio", color: "bg-gold", commits: [0, 0, 0, 0, 41, 73, 38, 73, 145, 151, 83, 0] },
+  { id: "sportsotg", name: "SportsOTG", color: "bg-turf", commits: [165, 161, 21, 57, 8, 5, 9, 0, 0, 1, 0, 0] },
   { id: "setupfx", name: "SetupFX", color: "bg-cobalt", commits: [0, 0, 0, 12, 17, 5, 12, 0, 0, 0, 0, 0] },
   { id: "zentoera", name: "ZentoEra", color: "bg-[#4fa3a5]", commits: [0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0] },
   { id: "kosh", name: "Kosh", color: "bg-ink", commits: [0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0] },
@@ -34,7 +35,7 @@ export const lanes: {
   to: [month: number, day: number];
   dates: string;
 }[] = [
-  { name: "SportsOTG", href: "#sportsotg", color: "bg-turf text-white", from: [1, 5], to: [3, 22], dates: "January to March" },
+  { name: "SportsOTG", href: "#sportsotg", color: "bg-turf text-white", from: [1, 2], to: [10, 11], dates: "2 January to 11 October" },
   { name: "SetupFX", href: "#setupfx", color: "bg-cobalt text-white", from: [4, 11], to: [7, 23], dates: "11 April to 23 July" },
   { name: "Pocketfolio", href: "#pocketfolio", color: "bg-gold text-ink", from: [5, 7], to: [11, 18], dates: "7 May to 18 November" },
   { name: "Courses", href: "#learning", color: "bg-sun text-ink", from: [5, 9], to: [9, 16], dates: "9 May to 16 September" },
@@ -62,22 +63,28 @@ export const projects = {
   sportsotg: {
     id: "sportsotg",
     name: "SportsOTG",
-    when: "the start of the year",
-    title: "Getting a turf booking app through QA",
-    text: "SportsOTG lets people book sports grounds, and SportsGO is the side the ground owners use. I kept the QA sheet for the owner app: slots, calendars, image uploads, OTP login and filters that did nothing. Alongside it I built fixture brackets and a revenue page in my own sandbox.",
+    when: "January to October",
+    title: "Building the owner side of a turf booking app",
+    text: "SportsOTG lets people book sports grounds, and SportsGO is the dashboard the ground owners run them from. I spent the first half of the year on SportsGO: tournament brackets, booking slots, calendars, a revenue page and the forms behind them. In summer the platform moved into one shared codebase, and I followed it there with fixes and a few API endpoints.",
     facts: [
+      "414 of the 881 commits made to SportsGO this year, and 13 in the new SportsOTG codebase",
+      "About 220 separate changes over 81 active days",
+      "A knockout bracket taken from first sketch to live match data",
       "43 issues on the QA sheet, 36 marked done",
-      "Tournament brackets, revenue charts and an owner onboarding flow, prototyped in Next.js",
-      "UI and UX reviewer for the player home and profile pages in October",
     ],
-    stack: ["Next.js", "Tailwind", "Motion", "Recharts", "Leaflet"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind", "shadcn/ui", "RTK Query", "Motion", "Recharts", "Leaflet"],
     story: [
-      { when: "January", title: "How it started", text: "The year opened with checklists for two apps: SportsGO for ground owners and SportsOTG for players." },
-      { when: "4 February", title: "Fixtures", text: "A knockout bracket in my sandbox, with team selection and fixture cards." },
-      { when: "9 February", title: "Revenue page and the QA sheet", text: "Charts, filters and stats for owners, and on the same day a sheet to log everything wrong in the owner app." },
-      { when: "16 February", title: "The long tail", text: "Booking dialogs, calendar scrolling on phones, transparent toasts, time formats and image uploads, worked through one row at a time." },
-      { when: "March", title: "Owner onboarding", text: "A stepped onboarding prototype with a map for picking the ground's location." },
-      { when: "October", title: "Back as reviewer", text: "Checked the new player home and profile page designs before they went ahead." },
+      { when: "2 January", title: "How the year started", text: "I had joined SportsGO in October 2025. The first commits of 2026 were a knockout bracket: match cards, connector lines, fixture setup and the logic that sends winners through." },
+      { when: "6 to 9 January", title: "Half a ground or all of it", text: "Owners could now take bookings for part of a ground. In the same week the app's API calls moved into one shared layer." },
+      { when: "13 to 29 January", title: "Photos, calendar and slots", text: "Image uploads and covers, a redesigned calendar, reCAPTCHA on sign-in, and a way to block and unblock slots." },
+      { when: "2 to 16 February", title: "The QA sheet", text: "Slot colours, calendar and booking filters, 24-hour slots, a timer on one-time codes and a new profile page, while a sheet tracked everything still wrong." },
+      { when: "18 to 28 February", title: "Foundations", text: "Moved the app to Tailwind 4, wrote coding standards, and refactored sign-in and the dashboard." },
+      { when: "11 to 27 March", title: "Revenue page", text: "First the interface, then real data, then a redesign with radial and donut charts." },
+      { when: "2 to 22 April", title: "One form engine", text: "A reusable step-by-step form for complexes, grounds and tournaments, with redesigned cards to match." },
+      { when: "24 April to 16 May", title: "Tournaments go live", text: "The January bracket got real matches, fixtures and results, and connector lines that light up as they draw." },
+      { when: "June", title: "One codebase", text: "The platform's apps came together in a single repository. I added the theme guide and tidied the revenue chart and tournaments." },
+      { when: "21 to 30 July", title: "Across to the back end", text: "Tournament fixes from QA, then admin API endpoints for listing users and looking up owners." },
+      { when: "October", title: "Back as reviewer", text: "Checked the new player home and profile page designs before they went ahead. My last commit was on 11 October." },
     ],
   },
   setupfx: {
