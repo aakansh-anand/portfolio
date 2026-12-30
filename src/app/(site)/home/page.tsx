@@ -24,7 +24,7 @@ export default function HomePage() {
       <p className="mb-4">
         <Eyebrow>Design focused developer</Eyebrow>
       </p>
-      <Wordmark text="Aakansh" />
+      <Wordmark text="Aakansh" alt="Anand" />
       <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted-foreground sm:text-2xl">
         I craft <span className="text-foreground">unforgettable</span> digital
         experiences with code and a sprinkle of magic.

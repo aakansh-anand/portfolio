@@ -6,6 +6,7 @@ import { RiArrowRightLine } from "@remixicon/react";
 import * as React from "react";
 import { Eyebrow } from "@/components/site/Eyebrow";
 import { DesignCanvas } from "@/components/gateway/DesignCanvas";
+import { Greeting, GREETING_DURATION } from "@/components/gateway/Greeting";
 import { WARP_NAVIGATE, WarpOverlay } from "@/components/gateway/WarpOverlay";
 import { ModeToggle } from "@/components/mode-toggle";
 
@@ -13,11 +14,23 @@ export function GatewayContent() {
   const router = useRouter();
   const [isWarping, setIsWarping] = React.useState(false);
 
+  const [isGreeting, setIsGreeting] = React.useState(false);
+
   const handleWarp = (e: React.MouseEvent) => {
     e.preventDefault();
+    router.prefetch("/home");
     setIsWarping(true);
-    setTimeout(() => router.push("/home"), WARP_NAVIGATE);
   };
+
+  React.useEffect(() => {
+    if (!isWarping) return;
+    const greet = setTimeout(() => setIsGreeting(true), WARP_NAVIGATE);
+    const leave = setTimeout(() => router.push("/home"), WARP_NAVIGATE + GREETING_DURATION);
+    return () => {
+      clearTimeout(greet);
+      clearTimeout(leave);
+    };
+  }, [isWarping, router]);
 
   return (
     <div className="relative h-screen w-full bg-background flex flex-col items-center justify-center overflow-hidden font-sans transition-colors duration-500">
@@ -32,6 +45,7 @@ export function GatewayContent() {
       <DesignCanvas />
 
       <AnimatePresence>{isWarping && <WarpOverlay />}</AnimatePresence>
+      {isGreeting && <Greeting onSkip={() => router.push("/home")} />}
 
       <motion.main
         animate={{
